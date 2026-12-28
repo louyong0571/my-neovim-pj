@@ -15,6 +15,8 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- If GitHub is slow, uncomment to route plugin downloads through a mirror:
+-- require("lazy").setup({ git = { url_format = "https://ghproxy.net/https://github.com/%s.git" }, ... })
 require("lazy").setup({
   spec = { { import = "plugins" } },
   install = { colorscheme = { "habamax" } },
